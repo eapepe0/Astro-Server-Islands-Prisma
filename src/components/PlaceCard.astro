@@ -8,7 +8,7 @@ interface Props {
 }
 // Creamos la interface de place
 
-const { place } = Astro.props;
+const { place } = Astro.props as Props;
 // vamos a desestructurar de las properties que nos mandan al componente , place
 
 const imageUrl = `/assets/images/${place.image}`; // creamos la url de la imagen

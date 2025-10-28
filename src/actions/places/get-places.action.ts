@@ -12,8 +12,8 @@ export const getPlaces = defineAction({
         const places = await prisma.place.findMany(); // busca en la base de datos todos los registros de Place
         return places;// retorna esto   
     } catch (error) {
-        console.log(error)
-       throw 'Error getting places' 
+        console.log(error);
+        throw new Error ('Error getting places' );
     }
     },
 });

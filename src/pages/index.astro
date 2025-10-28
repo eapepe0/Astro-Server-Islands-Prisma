@@ -3,7 +3,8 @@ import PlaceCard from "../components/PlaceCard.astro";
 import MainLayout from "../layouts/MainLayout.astro";
 import { actions } from 'astro:actions';
 
-const {data : places, error} = await Astro.callAction(actions.getPlaces,{});
+// en data resultado positivo , error resultado negativo
+const {data : places , error} = await Astro.callAction(actions.getPlaces,{});
 
 console.log(places)
 ---
