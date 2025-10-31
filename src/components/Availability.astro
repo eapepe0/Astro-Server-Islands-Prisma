@@ -1,0 +1,34 @@
+---
+import { actions } from "astro:actions";
+import DynamicChip from "./DynamicChip.astro";
+
+interface Props {
+    placeId : string;
+}
+
+const {placeId} = Astro.props;
+
+const t0 = performance.now();
+
+// en data resultado positivo , error resultado negativo
+const { data , error } = await Astro.callAction(actions.getAvailabilityById,  placeId );
+
+
+const ms = Math.round(performance.now() - t0);
+
+console.log(data)
+if(error){
+    return 
+ }
+ const { isAvailable , message} = data;
+---
+<div>
+<DynamicChip>({ms} ms)</DynamicChip>
+</div>
+{
+    isAvailable ? (
+        <p class="bg-blue-300 mt-5 text-center rounded-xl p-2">{message}</p>
+) :  (   <p class="bg-red-300 mt-5 text-center rounded-xl p-2">{message}</p>
+
+    )
+}

@@ -23,7 +23,7 @@ export const getAvailabilityById = defineAction({
     input : z.string(),// si no se cumple este esquema lanzara un error
     // función que maneja la acción. Recibe los datos validados como argumento.
     handler: async (placeId) => {
-        await new Promise (resolve => setTimeout(()=> resolve, 3000)); // creamos una promesa que tarde 3 seg en resolverse
+        await new Promise((resolve) => setTimeout(resolve, 3000)); // creamos una promesa que tarde 3 seg en resolverse
 
         const isAvailable = Math.random() > 0.5 // random entre true o false
         const spotsAvailable = Math.floor(Math.random() * 10 ) + 1 // random entre 1 y 10
@@ -32,6 +32,8 @@ export const getAvailabilityById = defineAction({
         if(isAvailable){
             message = spotsAvailable > 1 ? `${spotsAvailable} espacios disponibles` : `1 espacio disponible`;
         }
+        console.log(isAvailable)
+        console.log(spotsAvailable)
 
         return {
             id : placeId,

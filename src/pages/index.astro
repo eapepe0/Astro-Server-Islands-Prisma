@@ -1,16 +1,21 @@
 ---
+import DynamicChip from "../components/DynamicChip.astro";
 import PlaceCard from "../components/PlaceCard.astro";
+import { prisma } from "../db";
 import MainLayout from "../layouts/MainLayout.astro";
 import { actions } from 'astro:actions';
 
-// en data resultado positivo , error resultado negativo
-const {data : places , error} = await Astro.callAction(actions.getPlaces,{});
 
-console.log(places)
+const t0 = performance.now();
+// en data resultado positivo , error resultado negativo
+/* const {data : places , error} = await Astro.callAction(actions.getPlaces,{}); */
+const places = await prisma.place.findMany();
+const ms = Math.round(performance.now() - t0);
 ---
 
 <MainLayout>
 	<h1 class="text-3xl font-extrabold">Lugares</h1>
+	<DynamicChip>({ms} ms)</DynamicChip>
 	<!-- todo : mostrar los lugares para reseñas -->
 	<div class="grid grid-cols-3 gap-4">
 		{

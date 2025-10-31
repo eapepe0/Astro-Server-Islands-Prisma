@@ -5,6 +5,8 @@ import { Image } from "astro:assets";
 import type { GetStaticPaths } from 'astro';
 import { prisma } from "../../db";
 import type { Place } from "../../generated/prisma/client";
+import Availability from "../../components/Availability.astro";
+import StaticChip from "../../components/StaticChip.astro";
 
 
 type Props  = { place: Place };
@@ -30,6 +32,7 @@ const imageUrl = `/assets/images/${place.image}` // genero la imagen apartir de 
 <MainLayout>
     <div class="grid grid-cols-2 gap-2">
         <div class="bg-white/80 p-5 rounded-xl">
+            <StaticChip></StaticChip>
             <h1 class="text-2xl font-extrabold py-3">{id} {place.title}</h1>
             <p>{place.description}</p>
 
@@ -42,6 +45,10 @@ const imageUrl = `/assets/images/${place.image}` // genero la imagen apartir de 
             </div>
 
             <!-- Server Island -->
+             
+             <Availability placeId={place.id.toString()} server:defer>
+                <p slot="fallback" class="bg-gray-300 mt-5 text-center rounded-xl p-2 animate-pulse">Espere</p>
+             </Availability>
         </div>
 
         <div>
